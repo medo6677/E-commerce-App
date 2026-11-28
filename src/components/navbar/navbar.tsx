@@ -153,9 +153,11 @@ export default function Navbar() {
             </div>
           </div>
 
+
           <div className="pb-4 xl:hidden">
             <NavbarSearch />
           </div>
+
 
           {/* Mobile Navigation */}
           {isMenuOpen && (
