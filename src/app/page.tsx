@@ -24,20 +24,18 @@ export default async function Home() {
         <DealBanners />
       </ScrollReveal>
 
-      <ScrollReveal>
-        <section
-          aria-labelledby="featured-products-title "
-          className="w-full   mx-auto max-w-[1568px] px-4 py-10 sm:px-6 lg:px-8"
+      <section
+        aria-labelledby="featured-products-title "
+        className="w-full   mx-auto max-w-[1568px] px-4 py-10 sm:px-6 lg:px-8"
+      >
+        <h1
+          id="featured-products-title"
+          className="mb-6 border-s-4 border-emerald-600 ps-3 text-2xl font-bold text-slate-800 w-full  "
         >
-          <h1
-            id="featured-products-title"
-            className="mb-6 border-s-4 border-emerald-600 ps-3 text-2xl font-bold text-slate-800 w-full  "
-          >
-            Featured <span className="text-emerald-600">Products</span>
-          </h1>
-          <ProductGrid products={products.data} />
-        </section>
-      </ScrollReveal>
+          Featured <span className="text-emerald-600">Products</span>
+        </h1>
+        <ProductGrid products={products.data} />
+      </section>
       <ScrollReveal>
         <NewsletterAppPromo />
       </ScrollReveal>

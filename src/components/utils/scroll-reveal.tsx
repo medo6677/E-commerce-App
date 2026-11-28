@@ -18,7 +18,7 @@ export function ScrollReveal({
     <motion.div
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
+      viewport={{ once: true, amount: "some" }}
       transition={{ duration: 0.45, delay, ease: "easeOut" }}
       className={className}
     >
