@@ -1,8 +1,14 @@
+import type { Metadata } from "next";
 import React from "react";
 import { AuthFeatures } from "@/components/auth/auth-features";
 import { SocialAuthButtons } from "@/components/auth/social-auth-buttons";
 import { RegisterForm } from "@/components/auth/register-form";
 import { Separator } from "@/components/ui/separator";
+
+export const metadata: Metadata = {
+  title: "Create Account",
+  description: "Create a free FreshCart account and start shopping fresh essentials.",
+};
 
 export default function RegisterPage() {
   return (

@@ -1,5 +1,11 @@
+import type { Metadata } from "next";
 import { LoginForm } from "@/components/auth/login-form";
 import { LoginShowcase } from "@/components/auth/login-showcase";
+
+export const metadata: Metadata = {
+  title: "Sign In",
+  description: "Sign in to your FreshCart account to manage orders, cart, and wishlist.",
+};
 
 export default function LoginPage() {
   return (

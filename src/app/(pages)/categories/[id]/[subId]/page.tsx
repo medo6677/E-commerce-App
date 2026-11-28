@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -24,6 +25,24 @@ interface SubcategoryProductsPageProps {
     page?: string;
     limit?: string;
   }>;
+}
+
+export async function generateMetadata({
+  params,
+}: SubcategoryProductsPageProps): Promise<Metadata> {
+  const { id, subId } = await params;
+  const [category, subcategories] = await Promise.all([
+    getCategoryById(id),
+    getSubcategoriesByCategory(id),
+  ]);
+  const sub = subcategories.find((s) => s._id === subId);
+
+  return {
+    title: sub?.name
+      ? `${sub.name} - ${category.name}`
+      : category?.name || "Subcategory",
+    description: `Shop ${sub?.name || "products"} in ${category?.name || "FreshCart"} at great prices.`,
+  };
 }
 
 export default async function SubcategoryProductsPage({

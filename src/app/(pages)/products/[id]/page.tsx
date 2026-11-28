@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Slider from "@/components/slider/slider";
 import { ProductDetails } from "@/components/products/product-details";
 import { ProductDetailsTabs } from "@/components/products/product-details-tabs";
@@ -11,6 +12,22 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  const product = await getProductById(id);
+
+  return {
+    title: product?.title || "Product Details",
+    description:
+      product?.description?.slice(0, 160) ||
+      "View product specifications, pricing, and reviews on FreshCart.",
+  };
+}
 
 export default async function ProductDetailsPage({
   params,

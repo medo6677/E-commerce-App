@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -21,6 +22,18 @@ interface BrandProductsPageProps {
     page?: string;
     limit?: string;
   }>;
+}
+
+export async function generateMetadata({
+  params,
+}: BrandProductsPageProps): Promise<Metadata> {
+  const { id } = await params;
+  const brand = await getBrandById(id);
+
+  return {
+    title: brand?.name || "Brand",
+    description: `Explore and shop official products from ${brand?.name || "this brand"} on FreshCart.`,
+  };
 }
 
 export default async function BrandProductsPage({

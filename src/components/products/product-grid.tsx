@@ -1,5 +1,6 @@
 import { ProductT } from "@/types/productCard/product";
 import { ProductCard } from "./product-card";
+import { ScrollReveal } from "@/components/utils/scroll-reveal";
 
 type ProductGridProps = {
   products: ProductT[];
@@ -20,7 +21,9 @@ export function ProductGrid({
   return (
     <div className={className}>
       {products.map((product) => (
-        <ProductCard key={product._id || product.id} product={product} />
+        <ScrollReveal key={product._id || product.id}>
+          <ProductCard product={product} />
+        </ScrollReveal>
       ))}
     </div>
   );

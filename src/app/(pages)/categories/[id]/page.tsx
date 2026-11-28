@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -14,6 +15,20 @@ import {
   getCategoryById,
   getSubcategoriesByCategory,
 } from "@/services/home/categories.services";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  const category = await getCategoryById(id);
+
+  return {
+    title: category?.name || "Category",
+    description: `Browse subcategories and products in ${category?.name || "this category"} on FreshCart.`,
+  };
+}
 
 export default async function CategorySubcategoriesPage({
   params,

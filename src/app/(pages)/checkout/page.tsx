@@ -3,8 +3,8 @@ import React from 'react'
 
 
 export const metadata = {
-    title: "checkout | FreshCart",
-    description: "View and manage items in your FreshCart shopping cart.",
+    title: "Checkout",
+    description: "Complete your FreshCart order securely with cash on delivery or online payment.",
 };
 
 export default async function CheckoutPage() {

@@ -1,7 +1,14 @@
+import type { Metadata } from "next";
 import { Tags } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { getBrands } from "@/services/brands/brands.sevices";
 import { BrandCard } from "@/components/brands/brand-card";
+
+export const metadata: Metadata = {
+  title: "Top Brands",
+  description:
+    "Shop from your favorite global and local brands on FreshCart.",
+};
 
 export default async function BrandsPage() {
   const topBrands = await getBrands();

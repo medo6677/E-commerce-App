@@ -1,4 +1,11 @@
+import type { Metadata } from "next";
 import { PackageSearch } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "All Products",
+  description:
+    "Browse and filter all FreshCart products by category, brand, and price range.",
+};
 
 import { PageHeader } from "@/components/page-header";
 import { ProductGrid } from "@/components/products/product-grid";

@@ -1,5 +1,6 @@
 "use client";
 import React, { useContext, useState } from "react";
+import { motion } from "motion/react";
 import { Button } from "../ui/button";
 import { Heart, Loader2 } from "lucide-react";
 import {
@@ -51,30 +52,32 @@ export default function AddToWishlistBtn({
   }
 
   return (
-    <Button
-      onClick={handleWishlistToggle}
-      disabled={isLoading}
-      type="button"
-      variant="outline"
-      size="icon-sm"
-      aria-label={isInWishlist ? "Remove from wishlist" : "Add to wishlist"}
-      className={cn(
-        "rounded-full border-slate-200 bg-white text-slate-600 shadow-sm transition-colors hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-700",
-        isInWishlist &&
-          "border-emerald-200 bg-emerald-50 text-emerald-600 hover:bg-emerald-100 hover:text-emerald-700"
-      )}
-    >
-      {isLoading ? (
-        <Loader2 aria-hidden="true" className="size-4 animate-spin" />
-      ) : (
-        <Heart
-          aria-hidden="true"
-          className={cn(
-            "transition-colors",
-            isInWishlist && "fill-emerald-600 text-emerald-600"
-          )}
-        />
-      )}
-    </Button>
+    <motion.div whileTap={{ scale: 0.88 }} transition={{ type: "spring", stiffness: 450, damping: 20 }}>
+      <Button
+        onClick={handleWishlistToggle}
+        disabled={isLoading}
+        type="button"
+        variant="outline"
+        size="icon-sm"
+        aria-label={isInWishlist ? "Remove from wishlist" : "Add to wishlist"}
+        className={cn(
+          "rounded-full border-slate-200 bg-white text-slate-600 shadow-sm transition-colors hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-700",
+          isInWishlist &&
+            "border-emerald-200 bg-emerald-50 text-emerald-600 hover:bg-emerald-100 hover:text-emerald-700"
+        )}
+      >
+        {isLoading ? (
+          <Loader2 aria-hidden="true" className="size-4 animate-spin" />
+        ) : (
+          <Heart
+            aria-hidden="true"
+            className={cn(
+              "transition-colors",
+              isInWishlist && "fill-emerald-600 text-emerald-600"
+            )}
+          />
+        )}
+      </Button>
+    </motion.div>
   );
 }
