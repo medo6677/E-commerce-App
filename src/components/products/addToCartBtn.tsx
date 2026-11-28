@@ -40,6 +40,14 @@ export default function AddToCartBtn({
         });
       } else {
         await handleCartItemsCount();
+        sileo.success({
+          title: response.status || "Success",
+          description:
+            response.message ||
+            (isAddedToCart
+              ? "Product removed from cart."
+              : "Product added to cart successfully."),
+        });
       }
     } catch (error) {
       console.error(error);
