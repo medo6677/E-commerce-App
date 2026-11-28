@@ -7,9 +7,10 @@ import AddToCartBtn from "./addToCartBtn";
 
 type ProductCardPriceProps = {
   product: ProductT;
+  isAdedToCart:boolean
 };
 
-export function ProductCardPrice({ product }: ProductCardPriceProps) {
+export function ProductCardPrice({ product,isAdedToCart }: ProductCardPriceProps) {
   const hasDiscount = Boolean(product.priceAfterDiscount);
 
   return (
@@ -28,7 +29,7 @@ export function ProductCardPrice({ product }: ProductCardPriceProps) {
           <span className="font-bold text-slate-800">{product.price} EGP</span>
         )}
       </div>
-    <AddToCartBtn productTitle={product.title} productId={product._id}/>
+    <AddToCartBtn productTitle={product.title} productId={product._id} isAdedToCart={isAdedToCart}/>
     </CardFooter>
   );
 }

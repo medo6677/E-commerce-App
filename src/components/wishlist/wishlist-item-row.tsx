@@ -1,42 +1,63 @@
 "use client"
 import Image from "next/image"
 import Link from "next/link"
-import { ShoppingCart, Trash2 } from "lucide-react"
+import { Loader2, ShoppingCart, Trash2 } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { ProductT } from "@/types/productCard/product"
 import { addProductToCart } from "@/app/actions/cart.actions"
-import { useContext } from "react"
+import { useContext, useState } from "react"
 import { CartContext } from "@/context/cartItemsContext"
 import { removeProductFromWishlist } from "@/app/actions/wishlist.actions"
+import { sileo } from "sileo"
+import { WishlistContext } from "@/context/wishList"
 
 
 interface WishlistItemRowProps {
-  product: ProductT
+  product: ProductT,
+  getUserWishList: () => Promise<void>
 }
 
-export function WishlistItemRow({ product }: WishlistItemRowProps) {
+export function WishlistItemRow({ product, getUserWishList }: WishlistItemRowProps) {
   const { handleCartItemsCount } = useContext(CartContext)!;
-
+  const [isAdding, setIsAdding] = useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const { handleWishlisttItemsCount } = useContext(WishlistContext)!
   async function addToCard() {
+    setIsAdding(true)
     try {
       const response = await addProductToCart(product._id)
       console.log(response);
       handleCartItemsCount()
       const remove = await removeProductFromWishlist(product._id)
-      console.log(remove, "aad");
-
+      handleWishlisttItemsCount()
+      sileo.success({
+        title: response.status,
+        description: response.message
+      })
+      await getUserWishList()
     } catch (error) {
+      console.log(error);
+    } finally {
+      setIsAdding(false)
     }
   }
 
   async function deleteProductFromWishlist() {
+    setIsDeleting(true)
     try {
       const response = await removeProductFromWishlist(product._id)
-     
-
+      console.log(response);
+      await getUserWishList()
+      sileo.success({
+        title: response.status,
+        description: response.message
+      })
+      handleWishlisttItemsCount()
     } catch (error) {
-
+      console.log(error);
+    } finally {
+      setIsDeleting(false)
     }
   }
 
@@ -112,23 +133,35 @@ export function WishlistItemRow({ product }: WishlistItemRowProps) {
         <div className="flex items-center justify-end gap-2">
           <Button
             onClick={() => addToCard()}
+            disabled={isAdding || isDeleting}
             type="button"
             size="sm"
             className="h-8 gap-1.5 rounded-md bg-primary px-2.5 text-[11px] font-semibold text-primary-foreground hover:bg-primary/90 sm:px-3 sm:text-xs"
           >
-            <ShoppingCart className="size-3.5" />
-            <span className="hidden sm:inline">Add to Cart</span>
-            <span className="sm:hidden">Add</span>
+            {isAdding ? (
+              <Loader2 className="size-3.5 animate-spin" />
+            ) : (
+              <ShoppingCart className="size-3.5" />
+            )}
+            <span className="hidden sm:inline">
+              {isAdding ? "Adding..." : "Add to Cart"}
+            </span>
+            <span className="sm:hidden">{isAdding ? "..." : "Add"}</span>
           </Button>
           <Button
             type="button"
             variant="outline"
             onClick={() => deleteProductFromWishlist()}
+            disabled={isAdding || isDeleting}
             size="icon-sm"
             aria-label={`Remove ${product.title} from wishlist`}
             className="size-8 border-slate-200 text-slate-500 hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600"
           >
-            <Trash2 className="size-3.5" />
+            {isDeleting ? (
+              <Loader2 className="size-3.5 animate-spin" />
+            ) : (
+              <Trash2 className="size-3.5" />
+            )}
           </Button>
         </div>
       </td>

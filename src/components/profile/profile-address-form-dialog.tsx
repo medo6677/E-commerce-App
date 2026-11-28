@@ -24,15 +24,18 @@ import { addressSchema, AddressValuesT } from "@/lib/schemas/adress.schema"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { addAdress } from "@/app/actions/profile.actions"
 import { sileo } from "sileo"
+import { AdressI } from "@/types/profile/userAdress.type"
 
 interface ProfileAddressFormDialogProps {
   open: boolean
   onOpenChange: (open: boolean) => void
+  setuserAdress: (params: AdressI[]) => void
 }
 
 export function ProfileAddressFormDialog({
   open,
   onOpenChange,
+  setuserAdress,
 }: ProfileAddressFormDialogProps) {
   const { control, handleSubmit, reset } = useForm<AddressValuesT>({
     defaultValues: {
@@ -48,7 +51,9 @@ export function ProfileAddressFormDialog({
   async function submitUserAdress(values: AddressValuesT) {
     try {
       const response = await addAdress(values)
-
+      console.log(response)
+      setuserAdress(response.data)
+      onOpenChange(false)
       if (response.status !== "success") {
         sileo.error({
           title: "Address could not be added",

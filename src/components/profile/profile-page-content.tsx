@@ -1,8 +1,8 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { ChevronRight, MapPin, Plus, Settings } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { usePathname, useRouter } from "next/navigation"
+import { ChevronRight, MapPin, Settings } from "lucide-react"
 import { Card } from "@/components/ui/card"
 import {
   Tabs,
@@ -10,21 +10,36 @@ import {
   TabsList,
   TabsTrigger,
 } from "@/components/ui/tabs"
-import { ProfileAddressCard } from "./profile-address-card"
+import { ProfileAddressesTab } from "./profile-addresses-tab"
 import { ProfileAddressFormDialog } from "./profile-address-form-dialog"
 import { getLoggedUserAddresses } from "@/app/actions/profile.actions"
-import { UserAdressI } from "@/types/profile/userAdress.type"
+import { AdressI } from "@/types/profile/userAdress.type"
+import { ProfileSettingsTab } from "./profile-settings-tab"
+import { ProfileSkeleton } from "./profile-skeleton"
 
 export function ProfilePageContent() {
-  const [dialogOpen, setDialogOpen] = useState(false)
-  const [userAdress, setuserAdress] = useState<UserAdressI | null>(null)
-  async function getUserAdress() {
-    const response = await getLoggedUserAddresses()
-    console.log(response);
-    setuserAdress(response)
 
+  const [dialogOpen, setDialogOpen] = useState(false)
+  const [userAdress, setuserAdress] = useState<AdressI[] | null>(null)
+  const [isLoading, setIsLoading] = useState(true)
+
+  async function getUserAdress() {
+    try {
+      const response = await getLoggedUserAddresses()
+      console.log(response);
+      setuserAdress(response?.data ?? [])
+    } catch (error) {
+      console.error(error)
+    } finally {
+      setIsLoading(false)
+    }
   }
   useEffect(() => { getUserAdress() }, [])
+
+  if (isLoading) {
+    return <ProfileSkeleton />
+  }
+
   return (
     <>
       <Tabs defaultValue="addresses" orientation="vertical">
@@ -36,9 +51,9 @@ export function ProfilePageContent() {
             <TabsList className="h-auto w-full flex-col items-stretch gap-1 border-0 bg-transparent p-0">
               <TabsTrigger
                 value="addresses"
-                className="w-full justify-start rounded-lg border-0 px-2.5 py-2.5 text-xs data-[state=active]:bg-emerald-50 data-[state=active]:text-emerald-700 data-[state=active]:shadow-none"
+                className="group w-full justify-start rounded-lg border-0 px-2.5 py-2.5 text-xs data-[state=active]:bg-emerald-50 data-[state=active]:text-emerald-700 data-[state=active]:shadow-none"
               >
-                <span className="flex size-7 items-center justify-center rounded-md bg-emerald-500 text-white">
+                <span className="flex size-7 items-center justify-center rounded-md bg-slate-100 text-slate-500 group-data-[state=active]:bg-emerald-500 group-data-[state=active]:text-white">
                   <MapPin className="size-3.5" />
                 </span>
                 My Addresses
@@ -46,10 +61,9 @@ export function ProfilePageContent() {
               </TabsTrigger>
               <TabsTrigger
                 value="settings"
-                disabled
-                className="w-full justify-start rounded-lg border-0 px-2.5 py-2.5 text-xs data-[state=active]:shadow-none"
+                className="group w-full justify-start rounded-lg border-0 px-2.5 py-2.5 text-xs data-[state=active]:bg-emerald-50 data-[state=active]:text-emerald-700 data-[state=active]:shadow-none"
               >
-                <span className="flex size-7 items-center justify-center rounded-md bg-slate-100 text-slate-500">
+                <span className="flex size-7 items-center justify-center rounded-md bg-slate-100 text-slate-500 group-data-[state=active]:bg-emerald-500 group-data-[state=active]:text-white">
                   <Settings className="size-3.5" />
                 </span>
                 Settings
@@ -58,43 +72,16 @@ export function ProfilePageContent() {
             </TabsList>
           </Card>
 
-          <TabsContent value="addresses" className="pt-0">
-            <section aria-labelledby="addresses-heading">
-              <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <h2
-                    id="addresses-heading"
-                    className="text-base font-semibold text-slate-800"
-                  >
-                    My Addresses
-                  </h2>
-                  <p className="mt-1 text-xs text-slate-500">
-                    Manage your saved delivery addresses
-                  </p>
-                </div>
-                <Button
-                  type="button"
-                  size="sm"
-                  onClick={() => setDialogOpen(true)}
-                  className="h-8 gap-1.5 rounded-md bg-primary px-3 text-xs font-semibold text-primary-foreground hover:bg-primary/90"
-                >
-                  <Plus className="size-3.5" />
-                  Add Address
-                </Button>
-              </div>
+          <TabsContent value="settings" className="pt-0">
+            <ProfileSettingsTab />
+          </TabsContent>
 
-              <div className="grid gap-3 sm:grid-cols-2">
-                {(userAdress?.data ?? []).map((item) => (
-                  <ProfileAddressCard
-                    key={item._id}
-                    addressName={item.name}
-                    fullAddress={item.details}
-                    phone={item.phone}
-                    city={item.city}
-                  />
-                ))}
-              </div>
-            </section>
+          <TabsContent value="addresses" className="pt-0">
+            <ProfileAddressesTab
+              userAdress={userAdress}
+              setuserAdress={setuserAdress}
+              onAddAddress={() => setDialogOpen(true)}
+            />
           </TabsContent>
         </div>
       </Tabs>
@@ -102,6 +89,7 @@ export function ProfilePageContent() {
       <ProfileAddressFormDialog
         open={dialogOpen}
         onOpenChange={setDialogOpen}
+        setuserAdress={setuserAdress}
       />
     </>
   )

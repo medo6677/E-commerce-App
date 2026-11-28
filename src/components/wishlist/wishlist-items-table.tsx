@@ -4,10 +4,11 @@ import { WishlistItemRow } from "./wishlist-item-row"
 import { ProductT } from "@/types/productCard/product"
 
 interface WishlistItemsTableProps {
-  products: ProductT[]
+  products: ProductT[],
+  getUserWishList: () => Promise<void>
 }
 
-export function WishlistItemsTable({ products }: WishlistItemsTableProps) {
+export function WishlistItemsTable({ products, getUserWishList }: WishlistItemsTableProps) {
   return (
     <Card className="gap-0 overflow-hidden rounded-xl border-slate-200 bg-white p-0 shadow-none">
       <div className="overflow-x-auto">
@@ -36,7 +37,7 @@ export function WishlistItemsTable({ products }: WishlistItemsTableProps) {
           </thead>
           <tbody>
             {products?.map((product) => (
-              <WishlistItemRow key={product.id} product={product} />
+              <WishlistItemRow getUserWishList={getUserWishList} key={product.id} product={product} />
             ))}
           </tbody>
         </table>

@@ -23,11 +23,15 @@ import { NavbarAccountDropdown } from "./navbarAccountDropdown";
 import { NavbarAuthLoading } from "./navbarAuthLoading";
 import { Badge } from "../ui/badge";
 import { CartContext } from "@/context/cartItemsContext";
+import { WishlistContext } from "@/context/wishList";
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { status } = useSession();
   const { numOfCartItems } = useContext(CartContext)!;
+  const { numOfWishlisttItems } = useContext(WishlistContext)!;
+
+
   return (
     <>
 
@@ -68,15 +72,23 @@ export default function Navbar() {
               </a>
             </div>
 
-            <div className="flex shrink-0 items-center gap-1">
+            <div className="flex shrink-0 items-center gap-3">
               {/* Wishlist */}
               <Link
-              
-               href={"/wishlist"}
+
+                href={"/wishlist"}
                 aria-label="Wishlist"
-                className="text-slate-600 hover:text-emerald-700"
+                className="relative text-slate-600 hover:text-emerald-700 me-2"
               >
                 <Heart aria-hidden="true" className="size-5" />
+                {numOfWishlisttItems > 0 && <>
+                  <Badge
+                    variant="destructive"
+                    className="absolute -top-2.5 -end-2.5 flex size-4 items-center justify-center rounded-full p-2 text-[10px] text-white bg-rose-600"
+                  >
+                    {numOfWishlisttItems}
+                  </Badge>
+                </>}
               </Link>
 
               {/* Shopping Cart */}
@@ -89,7 +101,7 @@ export default function Navbar() {
                 { }   {numOfCartItems > 0 && (
                   <Badge
                     variant="destructive"
-                    className="absolute -top-2.5 -end-2.5 flex size-4 items-center justify-center rounded-full p-2 text-[10px]"
+                    className="absolute -top-2.5 -end-2.5 flex size-4 items-center justify-center rounded-full p-2 text-[10px] text-white bg-emerald-600"
                   >
                     {numOfCartItems}
                   </Badge>
@@ -187,6 +199,6 @@ export default function Navbar() {
             </nav>
           )}
         </div>
-      </header>   </>
+      </header >   </>
   );
 }

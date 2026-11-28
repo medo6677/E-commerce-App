@@ -10,6 +10,7 @@ import {
   ShieldCheck,
   Zap,
   PackageCheck,
+  Loader2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -22,7 +23,8 @@ interface OrderSummaryProps {
   subtotal?: number;
   shipping?: number;
   isCheckout?: boolean;
-  userCart?: CartTypeI | null
+  userCart?: CartTypeI | null;
+  isSubmitting?: boolean;
 }
 
 export function OrderSummary({
@@ -30,7 +32,8 @@ export function OrderSummary({
   subtotal = 1994,
   shipping = 0,
   isCheckout,
-  userCart
+  userCart,
+  isSubmitting = false,
 }: OrderSummaryProps) {
   const [promoOpen, setPromoOpen] = useState(false);
   const [promoCode, setPromoCode] = useState("");
@@ -145,15 +148,23 @@ export function OrderSummary({
 
 
         {isCheckout ? <>
-          <Button className="w-full h-11 bg-primary text-primary-foreground hover:bg-primary/90 font-semibold text-sm rounded-lg flex items-center justify-center gap-2 shadow-xs cursor-pointer" type="submit" form="checkout-form">
-
-
-            <PackageCheck className="size-4" />
-
-            <span>Place Order</span>
-
-
-
+          <Button
+            className="w-full h-11 bg-primary text-primary-foreground hover:bg-primary/90 font-semibold text-sm rounded-lg flex items-center justify-center gap-2 shadow-xs cursor-pointer"
+            type="submit"
+            form="checkout-form"
+            disabled={isSubmitting}
+          >
+            {isSubmitting ? (
+              <>
+                <Loader2 className="size-4 animate-spin" />
+                <span>Placing Order...</span>
+              </>
+            ) : (
+              <>
+                <PackageCheck className="size-4" />
+                <span>Place Order</span>
+              </>
+            )}
           </Button>
         </> : <>
           <Button className="w-full h-11 bg-primary text-primary-foreground hover:bg-primary/90 font-semibold text-sm rounded-lg flex items-center justify-center gap-2 shadow-xs cursor-pointer">

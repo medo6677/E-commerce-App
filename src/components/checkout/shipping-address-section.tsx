@@ -1,21 +1,51 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { Home } from "lucide-react"
-import { CheckoutSectionHeader } from "./checkout-section-header"
-import {
-  ShippingAddressOptions,
-  type AddressChoice,
-} from "./shipping-address-options"
-import {
-  ShippingAddressFields,
-  type ShippingAddressFieldsProps,
-} from "./shipping-address-fields"
+import { useEffect, useState } from "react";
+import { Home } from "lucide-react";
+import type { Control, UseFormReset } from "react-hook-form";
+import type { ShippingAddressValues } from "@/lib/schemas/checkout.schema";
+import type { AdressI, UserAdressI } from "@/types/profile/userAdress.type";
+import { getLoggedUserAddresses } from "@/app/actions/profile.actions";
+import { CheckoutSectionHeader } from "./checkout-section-header";
+import { ShippingAddressOptions } from "./shipping-address-options";
+import { ShippingAddressFields } from "./shipping-address-fields";
+
+interface ShippingAddressSectionProps {
+  control: Control<ShippingAddressValues>;
+  reset: UseFormReset<ShippingAddressValues>;
+}
 
 export function ShippingAddressSection({
   control,
-}: ShippingAddressFieldsProps) {
-  const [addressChoice, setAddressChoice] = useState<AddressChoice>("saved")
+  reset,
+}: ShippingAddressSectionProps) {
+  const [addresses, setAddresses] = useState<AdressI[]>([]);
+  const [selectedId, setSelectedId] = useState<string>("new");
+
+  function handleSelect(address: AdressI | null) {
+    if (address) {
+      setSelectedId(address._id);
+      reset({
+        city: address.city,
+        details: address.details,
+        phone: address.phone,
+      });
+    } else {
+      setSelectedId("new");
+      reset({ city: "", details: "", phone: "" });
+    }
+  }
+
+  useEffect(() => {
+    async function loadAddresses() {
+      const res = (await getLoggedUserAddresses()) as UserAdressI;
+      if (res?.data?.length) {
+        setAddresses(res.data);
+        handleSelect(res.data[0]);
+      }
+    }
+    loadAddresses();
+  }, []);
 
   return (
     <section className="overflow-hidden rounded-xl border border-border bg-card shadow-xs">
@@ -27,13 +57,12 @@ export function ShippingAddressSection({
 
       <div className="space-y-5 p-4 sm:p-5">
         <ShippingAddressOptions
-          addressChoice={addressChoice}
-          onAddressChoiceChange={setAddressChoice}
+          addresses={addresses}
+          selectedId={selectedId}
+          onSelect={handleSelect}
         />
-        {addressChoice === "new" && (
-          <ShippingAddressFields control={control} />
-        )}
+        {selectedId === "new" && <ShippingAddressFields control={control} />}
       </div>
     </section>
-  )
+  );
 }

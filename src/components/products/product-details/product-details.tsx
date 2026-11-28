@@ -7,7 +7,15 @@ import { ProductDetailsQuantity } from "./product-details-quantity";
 import { ProductDetailsSpecs } from "./product-details-specs";
 import { productDetailsT } from "@/types/productDetails/productDetailsT";
 
-export function ProductDetails({ product }: { product: productDetailsT }) {
+export function ProductDetails({
+  product,
+  isAddedToWishlist = false,
+  isAddedToCart = false,
+}: {
+  product: productDetailsT;
+  isAddedToWishlist?: boolean;
+  isAddedToCart?: boolean;
+}) {
   return (
     <div className="flex flex-col gap-6 rounded-2xl bg-white p-6">
       <ProductDetailsHeader
@@ -20,7 +28,11 @@ export function ProductDetails({ product }: { product: productDetailsT }) {
       <ProductDetailsPrice price={product.price} quantity={product.quantity} />
       <ProductDetailsSpecs  description={product.description}/>
       <ProductDetailsQuantity  quantity={product.quantity} price = {product.price}/>
-      <ProductDetailsActions />
+      <ProductDetailsActions
+        productId={product._id || product.id}
+        isAddedToWishlist={isAddedToWishlist}
+        isAddedToCart={isAddedToCart}
+      />
       <ProductDetailsFeatures />
     </div>
   );

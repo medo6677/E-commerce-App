@@ -1,6 +1,7 @@
 import { Eye, Heart, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import AddToWishlistBtn from "./addToWishlistBtn";
+import Link from "next/link";
 
 type ProductCardActionsProps = {
   productId: string;
@@ -32,7 +33,7 @@ export function ProductCardActions({
         // onClick={() => onQuickView?.(productId)}
         className="rounded-full border-slate-200 bg-white text-slate-600 shadow-sm hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-700"
       >
-        <Eye aria-hidden="true" />
+        <Link href={`/products/${productId}`}> <Eye aria-hidden="true" /></Link>
       </Button>
     </div>
   );

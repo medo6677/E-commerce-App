@@ -2,28 +2,65 @@ import { PackageSearch } from "lucide-react";
 
 import { PageHeader } from "@/components/page-header";
 import { ProductGrid } from "@/components/products/product-grid";
-import { PaginationComponent } from "./../../../components/utils/Pagination";
-import { getProducts } from "@/services/products/products.services";
+import { PaginationComponent } from "@/components/utils/Pagination";
+import { ProductsFilterSidebar } from "@/components/products/filters/products-filter-sidebar";
+import { ProductsToolbar } from "@/components/products/filters/products-toolbar";
+import { getFilteredProducts } from "@/services/products/products.services";
+import { getCategories } from "@/services/home/categories.services";
+import { getBrands } from "@/services/brands/brands.sevices";
+
 interface ProductsPageProps {
   searchParams: Promise<{
     page?: string;
     limit?: string;
+    category?: string | string[];
+    brand?: string;
+    minPrice?: string;
+    maxPrice?: string;
+    sort?: string;
+    keyword?: string;
   }>;
 }
+
 export default async function ProductsPage({
   searchParams,
 }: ProductsPageProps) {
-  const { page, limit } = await searchParams;
+  const {
+    page,
+    limit,
+    category,
+    brand,
+    minPrice,
+    maxPrice,
+    sort,
+    keyword,
+  } = await searchParams;
 
   const currentPage = Number(page) || 1;
   const currentLimit = Number(limit) || 40;
+  const categoriesFilter = Array.isArray(category)
+    ? category
+    : category
+      ? [category]
+      : undefined;
 
-  const response = await getProducts(currentPage, currentLimit);
-  // console.log(response);
+  const [response, categories, brands] = await Promise.all([
+    getFilteredProducts({
+      page: currentPage,
+      limit: currentLimit,
+      categories: categoriesFilter,
+      brand,
+      minPrice: minPrice ? Number(minPrice) : undefined,
+      maxPrice: maxPrice ? Number(maxPrice) : undefined,
+      sort,
+      keyword,
+    }),
+    getCategories(),
+    getBrands(),
+  ]);
 
-  const products = response?.data;
+  const products = response?.data ?? [];
   const totalPages = response?.metadata?.numberOfPages || 1;
- 
 
   return (
     <main className="w-full">
@@ -37,20 +74,28 @@ export default async function ProductsPage({
 
       <section
         aria-label="Products"
-        className="mx-auto max-w-[1440px] px-4 py-6  sm:px-6"
+        className="mx-auto max-w-[1440px] px-4 py-6 sm:px-6"
       >
-        <p className="font-normal text-sm text-slate-400 py-4">
-          Showing{" "}
-          <span className="text-slate-600">{response?.data?.length || 0}</span>{" "}
-          products
-        </p>
-        <ProductGrid products={products} />
+        <div className="grid items-start gap-6 lg:grid-cols-[240px_minmax(0,1fr)]">
+          {/* Left Filter Sidebar */}
+          <ProductsFilterSidebar categories={categories} brands={brands} />
 
-        <PaginationComponent
-          currentPage={currentPage}
-          totalPages={totalPages}
-          limit={currentLimit}
-        />
+          {/* Right Content: Search + Sort + Grid + Pagination */}
+          <div className="space-y-5">
+            <ProductsToolbar totalResults={products.length} />
+
+            <ProductGrid
+              products={products}
+              className="grid w-full grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4"
+            />
+
+            <PaginationComponent
+              currentPage={currentPage}
+              totalPages={totalPages}
+              limit={currentLimit}
+            />
+          </div>
+        </div>
       </section>
     </main>
   );

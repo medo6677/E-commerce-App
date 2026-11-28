@@ -72,7 +72,17 @@ export function NavbarAccountDropdown() {
           disabled={isLoggingOut}
           className="cursor-pointer rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700"
         >
-          <Link href="/orders">
+          <Link href="/profile">
+            <UserRound aria-hidden="true" className="size-4 text-emerald-600" />
+            My Profile
+          </Link>
+        </DropdownMenuItem>
+        <DropdownMenuItem
+          asChild
+          disabled={isLoggingOut}
+          className="cursor-pointer rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700"
+        >
+          <Link href="/allorders">
             <ShoppingBag aria-hidden="true" className="size-4 text-emerald-600" />
             Orders
           </Link>

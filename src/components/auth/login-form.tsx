@@ -35,34 +35,7 @@ export function LoginForm() {
   const password = watch("password") || "";
 
   async function submitLoginData(data: LoginSchemaType) {
-    // try {
-    //   const response = await loginUser(data);
-    //   console.log(response);
-    //   if (response?.message === "success") {
-    //     sileo.success({
-    //       title: response?.message,
-    //       fill: "black",
-    //       styles: {
-    //         title: "text-white!",
-    //         description: "text-white/75!",
-    //       },
-    //       description: `Welcome back ${response?.user.name}! You have successfully logged in.`,
-    //     });
-    //     setTimeout(() => {
-    //       router.push("/");
-    //     }, 500);
-    //   } else {
-    //     sileo.error({
-    //       title: "Login failed",
-    //       fill: "black",
-    //       styles: {
-    //         title: "text-white!",
-    //         description: "text-white/75!",
-    //       },
-    //       description: response?.message || "Please try again.",
-    //     });
-    //   }
-    // } catch (error) {}
+
 
     const response = await signIn("credentials", {
       email: data.email,
@@ -70,7 +43,8 @@ export function LoginForm() {
       redirect: false,
     });
     if (response?.ok) {
-      
+      console.log(response);
+
       sileo.success({
         title: "Login successful",
         description: `Welcome back! You have successfully logged in.`,
@@ -79,14 +53,14 @@ export function LoginForm() {
         router.push("/");
       }, 500);
     } else {
-      
+
 
       sileo.error({
         title: "Failed",
         description: response?.error || "Please try again.",
       });
     }
-  } 
+  }
   return (
     <div>
       <SocialAuthButtons actionLabels />

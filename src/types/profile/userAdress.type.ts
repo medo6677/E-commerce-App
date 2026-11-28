@@ -1,10 +1,10 @@
 export interface UserAdressI {
   results: number;
   status: string;
-  data?: Adress[];
+  data?: AdressI[];
 }
 
-export interface Adress {
+export interface AdressI {
   _id: string;
   name: string;
   details: string;

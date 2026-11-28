@@ -4,14 +4,11 @@ import { NewsletterAppPromo } from "@/components/home/newsletter-app-promo";
 import { ShopByCategory } from "@/components/home/shop-by-category";
 import { ProductGrid } from "@/components/products/product-grid";
 import { HeroSlider } from "@/components/slider/hero-slider";
-import { authOptions } from "@/lib/authOptions";
-import { getUserToken } from "@/lib/getUserToken";
 import { getProducts } from "@/services/products/products.services";
 import { ProductCardResponseI } from "@/types/productCard/response";
 
 export default async function Home() {
   const products: ProductCardResponseI = await getProducts();
-  console.log(products);
   
   return (
     <>

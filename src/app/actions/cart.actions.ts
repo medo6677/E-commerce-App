@@ -1,45 +1,32 @@
 "use server";
 
 import { getUserToken } from "@/lib/getUserToken";
+import { API_BASE_URL_V2 } from "@/lib/api";
+
+const CART_URL = `${API_BASE_URL_V2}/cart`;
 
 export async function addProductToCart(productId: string) {
   const token = await getUserToken();
+  if (!token?.token) return { status: "fail", message: "Please login first" };
 
-  if (!token?.token) {
-    return {
-      status: "fail",
-      message: "Please login first",
-    };
-  }
-  const response = await fetch("https://ecommerce.routemisr.com/api/v2/cart", {
+  const response = await fetch(CART_URL, {
     method: "POST",
-    headers: {
-      token: token.token,
-      "Content-Type": "application/json",
-    },
+    headers: { token: token.token, "Content-Type": "application/json" },
     body: JSON.stringify({ productId }),
   });
-  const data = await response.json();
-  return data;
+  return response.json();
 }
+
 export async function getLoggedUserCart() {
   const token = await getUserToken();
+  if (!token?.token) return { status: "fail", message: "Please login first" };
 
-  if (!token?.token) {
-    return {
-      status: "fail",
-      message: "Please login first",
-    };
-  }
-  const response = await fetch("https://ecommerce.routemisr.com/api/v2/cart", {
+  const response = await fetch(CART_URL, {
     method: "GET",
-    headers: {
-      token: token.token,
-      "Content-Type": "application/json",
-    },
+    cache: "no-store",
+    headers: { token: token.token, "Content-Type": "application/json" },
   });
-  const data = await response.json();
-  return data;
+  return response.json();
 }
 
 export async function updateCartProductQuantity(
@@ -47,70 +34,34 @@ export async function updateCartProductQuantity(
   count: number,
 ) {
   const token = await getUserToken();
+  if (!token?.token) return { status: "fail", message: "Please login first" };
 
-  if (!token?.token) {
-    return {
-      status: "fail",
-      message: "Please login first",
-    };
-  }
-  const response = await fetch(
-    `https://ecommerce.routemisr.com/api/v2/cart/${productId}`,
-    {
-      method: "PUT",
-      headers: {
-        token: token.token,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ count }),
-    },
-  );
-  const data = await response.json();
-  return data;
+  const response = await fetch(`${CART_URL}/${productId}`, {
+    method: "PUT",
+    headers: { token: token.token, "Content-Type": "application/json" },
+    body: JSON.stringify({ count }),
+  });
+  return response.json();
 }
 
 export async function removeProductFromCart(productId: string) {
   const token = await getUserToken();
+  if (!token?.token) return { status: "fail", message: "Please login first" };
 
-  if (!token?.token) {
-    return {
-      status: "fail",
-      message: "Please login first",
-    };
-  }
-  const response = await fetch(
-    `https://ecommerce.routemisr.com/api/v2/cart/${productId}`,
-    {
-      method: "DELETE",
-      headers: {
-        token: token.token,
-        "Content-Type": "application/json",
-      },
-    },
-  );
-  const data = await response.json();
-  return data;
+  const response = await fetch(`${CART_URL}/${productId}`, {
+    method: "DELETE",
+    headers: { token: token.token, "Content-Type": "application/json" },
+  });
+  return response.json();
 }
 
 export async function clearUserCart() {
   const token = await getUserToken();
+  if (!token?.token) return { status: "fail", message: "Please login first" };
 
-  if (!token?.token) {
-    return {
-      status: "fail",
-      message: "Please login first",
-    };
-  }
-  const response = await fetch(`https://ecommerce.routemisr.com/api/v2/cart`, {
+  const response = await fetch(CART_URL, {
     method: "DELETE",
-    headers: {
-      token: token.token,
-      "Content-Type": "application/json",
-    },
+    headers: { token: token.token, "Content-Type": "application/json" },
   });
-  const data = await response.json();
-  return data;
+  return response.json();
 }
-
-
-

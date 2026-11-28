@@ -1,57 +1,83 @@
-import { MapPin, Phone, Plus } from "lucide-react"
-
-export type AddressChoice = "saved" | "new"
+import { MapPin, Phone, Plus } from "lucide-react";
+import type { AdressI } from "@/types/profile/userAdress.type";
 
 interface ShippingAddressOptionsProps {
-  addressChoice: AddressChoice
-  onAddressChoiceChange: (choice: AddressChoice) => void
+  addresses: AdressI[];
+  selectedId: string;
+  onSelect: (address: AdressI | null) => void;
 }
 
 export function ShippingAddressOptions({
-  addressChoice,
-  onAddressChoiceChange,
+  addresses,
+  selectedId,
+  onSelect,
 }: ShippingAddressOptionsProps) {
   return (
-    <div>
-      <h3 className="flex items-center gap-2 text-sm font-semibold">
-        <MapPin className="size-4 text-primary" />
-        Saved Addresses
-      </h3>
-      <p className="mt-1 text-xs text-muted-foreground">
-        Select a saved address or enter a new one below
-      </p>
+    <div className="space-y-2.5">
+      {addresses.length > 0 && (
+        <>
+          <div>
+            <h3 className="flex items-center gap-2 text-sm font-semibold">
+              <MapPin className="size-4 text-primary" />
+              Saved Addresses
+            </h3>
+            <p className="mt-1 text-xs text-muted-foreground">
+              Select a saved address or enter a new one below
+            </p>
+          </div>
 
-      <label className="mt-3 flex cursor-pointer items-start gap-3 rounded-lg border border-border p-3.5 transition-colors has-[:checked]:border-primary">
-        <input
-          className="sr-only"
-          type="radio"
-          name="address-choice"
-          value="saved"
-          checked={addressChoice === "saved"}
-          onChange={() => onAddressChoiceChange("saved")}
-        />
-        <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground">
-          <MapPin className="size-4" />
-        </span>
-        <div className="min-w-0 flex-1">
-          <p className="text-sm font-semibold">Sadat City</p>
-          <p className="mt-0.5 text-xs text-muted-foreground">Sadat City</p>
-          <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
-            <span className="inline-flex items-center gap-1">
-              <Phone className="size-3" />
-              01097514862
-            </span>
-            <span className="inline-flex items-center gap-1">
-              <MapPin className="size-3" />
-              Sadat City
-            </span>
-          </p>
-        </div>
-      </label>
+          {addresses.map((address) => {
+            const isSelected = selectedId === address._id;
+            return (
+              <label
+                key={address._id}
+                className={`flex cursor-pointer items-start gap-3 rounded-lg border p-3.5 transition-colors ${
+                  isSelected
+                    ? "border-primary bg-emerald-50/40"
+                    : "border-border hover:border-primary/40"
+                }`}
+              >
+                <input
+                  className="sr-only"
+                  type="radio"
+                  name="address-choice"
+                  checked={isSelected}
+                  onChange={() => onSelect(address)}
+                />
+                <span
+                  className={`flex size-9 shrink-0 items-center justify-center rounded-lg ${
+                    isSelected
+                      ? "bg-primary text-primary-foreground"
+                      : "bg-muted text-muted-foreground"
+                  }`}
+                >
+                  <MapPin className="size-4" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm font-semibold">{address.name}</p>
+                  <p className="mt-0.5 text-xs text-muted-foreground">
+                    {address.details}
+                  </p>
+                  <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
+                    <span className="inline-flex items-center gap-1">
+                      <Phone className="size-3" />
+                      {address.phone}
+                    </span>
+                    <span className="inline-flex items-center gap-1">
+                      <MapPin className="size-3" />
+                      {address.city}
+                    </span>
+                  </p>
+                </div>
+              </label>
+            );
+          })}
+        </>
+      )}
 
       <label
-        className={`mt-2.5 flex w-full cursor-pointer items-center gap-3 rounded-lg border border-dashed p-3 text-left transition-colors ${
-          addressChoice === "new"
+        className={`flex w-full cursor-pointer items-center gap-3 rounded-lg border border-dashed p-3 text-left transition-colors ${
+          selectedId === "new"
             ? "border-primary bg-emerald-50"
             : "border-primary/60 bg-emerald-50/50 hover:bg-emerald-50"
         }`}
@@ -60,9 +86,8 @@ export function ShippingAddressOptions({
           className="sr-only"
           type="radio"
           name="address-choice"
-          value="new"
-          checked={addressChoice === "new"}
-          onChange={() => onAddressChoiceChange("new")}
+          checked={selectedId === "new"}
+          onChange={() => onSelect(null)}
         />
         <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-primary text-primary-foreground">
           <Plus className="size-4" />
@@ -77,5 +102,5 @@ export function ShippingAddressOptions({
         </span>
       </label>
     </div>
-  )
+  );
 }

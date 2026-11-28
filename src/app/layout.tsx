@@ -7,6 +7,8 @@ import Footer from "@/components/footer/footer";
 import { Toaster } from "sileo";
 import AuthSessionProvider from "@/context/auth.session.provider";
 import CartItemsContext from "@/context/cartItemsContext";
+import WishlistItemsContext from "@/context/wishList";
+import { OfflineBanner } from "@/components/utils/offline-banner";
 
 const exo = Exo({
   subsets: ["latin"],
@@ -41,24 +43,27 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col relative ">
         <AuthSessionProvider>
+          <WishlistItemsContext>
+            <CartItemsContext>
+              <Navbar />
+              <Toaster
+                position="top-center"
+                theme="light"
+                options={{
+                  fill: "white",
+                  roundness: 12,
+                  styles: {
+                    description: "text-slate-700!",
+                  },
+                }}
+              />
 
-          <CartItemsContext>
-            <Navbar />
-            <Toaster
-              position="top-center"
-              theme="light"
-              options={{
-                fill: "white",
-                roundness: 12,
-                styles: {
-                  description: "text-slate-700!",
-                },
-              }}
-            />
+              <main className="flex-1">{children}</main>
+              <Footer />
+              <OfflineBanner />
+            </CartItemsContext>
+          </WishlistItemsContext>
 
-            <main className="flex-1">{children}</main>
-            <Footer />
-          </CartItemsContext>
 
         </AuthSessionProvider>
       </body>

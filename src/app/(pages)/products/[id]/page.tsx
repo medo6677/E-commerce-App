@@ -1,7 +1,8 @@
 import Slider from "@/components/slider/slider";
 import { ProductDetails } from "@/components/products/product-details";
 import { ProductDetailsTabs } from "@/components/products/product-details-tabs";
-import { getProductById } from "@/services/products/products.services";
+import { RelatedProductsCarousel } from "@/components/products/product-details/related-products-carousel";
+import { getProductById, getProducts } from "@/services/products/products.services";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -18,6 +19,14 @@ export default async function ProductDetailsPage({
 }) {
   const { id } = await params;
   const data = await getProductById(id);
+
+  const relatedResponse = data?.category?._id
+    ? await getProducts(1, 11, data.category._id)
+    : null;
+  const relatedProducts =
+    relatedResponse?.data
+      ?.filter((item) => item._id !== data?._id)
+      .slice(0, 10) ?? [];
 
   return (
     <div className="mx-auto max-w-[1440px] px-4 sm:px-6 my-6">
@@ -49,6 +58,7 @@ export default async function ProductDetailsPage({
         </div>
       </div>
       <ProductDetailsTabs product={data} />
+      <RelatedProductsCarousel products={relatedProducts} />
     </div>
   );
 }

@@ -47,6 +47,23 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+@keyframes loading-dot-pulse {
+  0%, 100% { opacity: 0.25; transform: scale(0.75); }
+  50%       { opacity: 1;    transform: scale(1); }
+}
+
+.loading-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background-color: #34d399;
+  animation: loading-dot-pulse 1.2s ease-in-out infinite;
+}
+.loading-dot-1 { animation-delay: 0s; }
+.loading-dot-2 { animation-delay: 0.2s; }
+.loading-dot-3 { animation-delay: 0.4s; }
+
 @keyframes loading-cart-travel {
   0%,
   100% {

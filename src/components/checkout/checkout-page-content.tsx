@@ -10,6 +10,7 @@ import { getLoggedUserCart } from "@/app/actions/cart.actions"
 import type { CartTypeI } from "@/types/cart/cart.type"
 import { PaymentMethodSection } from "./payment-method-section"
 import { ShippingAddressSection } from "./shipping-address-section"
+import { CheckoutSkeleton } from "./checkout-skeleton"
 import type { PaymentMethod } from "./payment-option"
 import { useForm } from "react-hook-form"
 import {
@@ -30,7 +31,7 @@ export default function CheckoutPageContent() {
     const { handleCartItemsCount } = useContext(CartContext)!;
     const router = useRouter()
 
-    const { control, handleSubmit } = useForm<ShippingAddressValues>({
+    const { control, handleSubmit, reset, formState: { isSubmitting } } = useForm<ShippingAddressValues>({
         defaultValues: {
             details: "",
             city: "",
@@ -39,6 +40,7 @@ export default function CheckoutPageContent() {
         }, resolver: zodResolver(shippingAddressSchema),
         mode: "onChange"
     })
+
     async function getUserCartData() {
         try {
             setIsLoading(true)
@@ -62,11 +64,7 @@ export default function CheckoutPageContent() {
 
 
     if (isLoading || !userCart) {
-        return (
-            <div className="flex items-center justify-center h-96">
-                <p>Loading...</p>
-            </div>
-        )
+        return <CheckoutSkeleton />
     }
 
 
@@ -130,7 +128,7 @@ export default function CheckoutPageContent() {
 
             <div className="mt-4 grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-8">
                 <form id="checkout-form" className="space-y-6 lg:col-span-8" onSubmit={handleSubmit(handelUserCheckout)}>
-                    <ShippingAddressSection control={control} />
+                    <ShippingAddressSection control={control} reset={reset} />
                     <PaymentMethodSection
                         paymentMethod={paymentMethod}
                         onPaymentMethodChange={setPaymentMethod}
@@ -145,6 +143,7 @@ export default function CheckoutPageContent() {
                         shipping={0}
                         isCheckout={true}
                         userCart={userCart}
+                        isSubmitting={isSubmitting}
                     />
                 </div>
 
