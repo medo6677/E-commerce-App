@@ -2,21 +2,44 @@ import { getToken } from "next-auth/jwt";
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
+const AUTH_ROUTES = ["/login", "/register", "/forget-password"];
+
 export async function proxy(request: NextRequest) {
-  const token = await getToken({ req: request });
+  const isSecure =
+    request.nextUrl.protocol === "https:" ||
+    request.headers.get("x-forwarded-proto") === "https";
+
+  const token = await getToken({
+    req: request,
+    secret: process.env.NEXTAUTH_SECRET || process.env.AUTH_SECRET,
+    secureCookie: isSecure,
+  });
+
   const { pathname } = request.nextUrl;
-  const isAuthPage = pathname === "/login" || pathname === "/register";
+  const isAuthPage = AUTH_ROUTES.includes(pathname);
+
   if (token && isAuthPage) {
-    const origin = process.env.NEXTAUTH_URL || request.nextUrl.origin;
-    return NextResponse.redirect(new URL("/", origin));
+    return NextResponse.redirect(new URL("/", request.url));
   }
+
   if (!token && !isAuthPage) {
-    return NextResponse.redirect(new URL(`/login`, request.url));
+    const loginUrl = new URL("/login", request.url);
+    loginUrl.searchParams.set("callbackUrl", pathname);
+    return NextResponse.redirect(loginUrl);
   }
 
   return NextResponse.next();
 }
 
 export const config = {
-  matcher: ["/login", "/register", "/cart", "/checkout"],
+  matcher: [
+    "/login",
+    "/register",
+    "/forget-password",
+    "/cart",
+    "/checkout",
+    "/wishlist",
+    "/profile/:path*",
+    "/allorders/:path*",
+  ],
 };

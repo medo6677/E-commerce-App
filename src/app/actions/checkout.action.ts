@@ -4,7 +4,11 @@ import { getUserToken } from "@/lib/getUserToken";
 import { ShippingAddressValues } from "@/lib/schemas/checkout.schema";
 import { API_BASE_URL, API_BASE_URL_V2 } from "@/lib/api";
 
-const APP_URL = process.env.NEXTAUTH_URL ?? "http://localhost:3000";
+const APP_URL =
+  process.env.NEXTAUTH_URL ||
+  (process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL}`
+    : "http://localhost:3000");
 
 export async function onlinePayment(
   cartId: string,
