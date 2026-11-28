@@ -42,7 +42,7 @@ export function ForgetPasswordEmailForm({ setCurrentState, setStep, setUserEmail
           description: response.message
         })
         setUserEmail(value)
-        setTimeout(() => { setCurrentState(2); setStep(2) }, 200)
+        setCurrentState(2); setStep(2) 
       }
 
     } catch (error) {

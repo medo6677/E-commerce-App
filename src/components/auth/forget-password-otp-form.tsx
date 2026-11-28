@@ -54,10 +54,10 @@ export function ForgetPasswordOtpForm({
         })
       } else {
         sileo.success({
-          title: response.status, 
+          title: response.status,
           description: response.message
         })
-        setTimeout(() => { setCurrentState(3); setStep(3) }, 200)
+        setCurrentState(3); setStep(3)
 
       }
 

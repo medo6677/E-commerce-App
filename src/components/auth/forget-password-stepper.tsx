@@ -27,10 +27,10 @@ export function ForgetPasswordStepper({
             <div
               title={label}
               className={`flex size-9 shrink-0 items-center justify-center rounded-full transition-colors ${isActive
-                  ? "bg-[#0AAD0A] text-white ring-4 ring-emerald-100"
-                  : isCompleted
-                    ? "bg-emerald-100 text-[#0AAD0A]"
-                    : "bg-slate-100 text-slate-400"
+                ? "bg-[#0AAD0A] text-white ring-4 ring-emerald-100"
+                : isCompleted
+                  ? "bg-emerald-100 text-[#0AAD0A]"
+                  : "bg-slate-100 text-slate-400"
                 }`}
             >
               <Icon className="size-4" aria-hidden="true" />
