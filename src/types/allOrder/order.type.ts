@@ -19,6 +19,12 @@ export interface OrderT {
   updatedAt: string
   id: number
   __v: number
+  shippingAddress?: ShippingAddress
+}
+export interface ShippingAddress {
+  city: string
+  details: string
+  phone: string
 }
 
 export interface User {

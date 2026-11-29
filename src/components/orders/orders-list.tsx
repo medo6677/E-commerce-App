@@ -21,6 +21,7 @@ export function OrdersList({ orders }: { orders: OrdersT | null }) {
       </div>
     );
   }
+console.log(orders);
 
   return (
     <div className="space-y-3.5 mt-6">

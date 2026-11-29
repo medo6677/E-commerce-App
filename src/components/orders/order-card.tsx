@@ -44,9 +44,9 @@ export function OrderCard({ order, defaultExpanded = false }: OrderCardProps) {
     year: "numeric",
   });
 
-  const city = "Cairo";
-  const street = "Nasr City, Egypt";
-  const phone = order.user?.phone || "01000000000";
+  const city = order.shippingAddress?.city || "not deticted";
+  const street = order.shippingAddress?.details || "not deticted";
+  const phone = order.shippingAddress?.phone || "not deticted";
 
   const subtotal = order.totalOrderPrice
 
