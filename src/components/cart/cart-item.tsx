@@ -15,6 +15,7 @@ export function CartItem({
   product: CartProductI;
   setUserCart: React.Dispatch<React.SetStateAction<CartTypeI | null>>;
 }) {
+  // Cart item interaction state
   const [quantity, setQuantity] = useState(product.count);
   const [imageError, setImageError] = useState(false);
   const [isLoading, setIsLoading] = useState(false);

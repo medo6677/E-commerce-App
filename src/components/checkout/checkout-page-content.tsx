@@ -23,6 +23,7 @@ import { redirect, useRouter } from "next/navigation"
 import { sileo } from "sileo"
 
 export default function CheckoutPageContent() {
+    // Cart, payment, and form state
     const { numOfCartItems } = useContext(CartContext)!
     const [userCart, setUserCart] = useState<CartTypeI | null>(null)
     const [isLoading, setIsLoading] = useState(false)
@@ -41,6 +42,7 @@ export default function CheckoutPageContent() {
         mode: "onChange"
     })
 
+    // Load cart for checkout
     async function getUserCartData() {
         try {
             setIsLoading(true)
@@ -70,6 +72,7 @@ export default function CheckoutPageContent() {
 
 
 
+    // Submit selected payment method
     async function handelUserCheckout(values: ShippingAddressValues) {
         if (paymentMethod == "pay-online") {
             try {
@@ -127,6 +130,7 @@ export default function CheckoutPageContent() {
             </div>
 
             <div className="mt-4 grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-8">
+                {/* Shipping and payment form */}
                 <form id="checkout-form" className="space-y-6 lg:col-span-8" onSubmit={handleSubmit(handelUserCheckout)}>
                     <ShippingAddressSection control={control} reset={reset} />
                     <PaymentMethodSection
@@ -136,6 +140,7 @@ export default function CheckoutPageContent() {
                 </form>
 
 
+                {/* Checkout order summary */}
                 <div className="lg:sticky lg:top-24 lg:col-span-4">
                     <OrderSummary
                         itemCount={numOfCartItems}

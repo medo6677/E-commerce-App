@@ -13,10 +13,10 @@ export const metadata: Metadata = {
 export default function RegisterPage() {
   return (
     <div className="w-full max-w-6xl rounded-2xl  bg-card  overflow-hidden grid grid-cols-1 lg:grid-cols-12 my-6">
-      {/* Left Column: Brand Showcase & Testimonials */}
+      {/* Brand showcase */}
       <AuthFeatures />
 
-      {/* Right Column: Registration Form */}
+      {/* Registration form */}
       <div className="lg:col-span-7 p-8 lg:p-10 flex flex-col justify-center">
         <div className="w-full max-w-md mx-auto space-y-6">
           {/* Header */}

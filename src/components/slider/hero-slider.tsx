@@ -31,6 +31,7 @@ const slides = [
 ];
 
 export function HeroSlider() {
+  // Hero carousel state
   const [swiper, setSwiper] = useState<SwiperType | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
 

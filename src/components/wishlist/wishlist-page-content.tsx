@@ -11,9 +11,11 @@ import { useEffect, useState } from "react"
 import { WishlistI } from "@/types/wishlist/wishlist.type"
 
 export function WishlistPageContent() {
+  // Wishlist data and loading state
   const [userWishlist, setUserWishlist] = useState<WishlistI | null>(null)
   const [isLoading, setIsLoading] = useState(true)
 
+  // Refresh saved products
   async function getUserWishList() {
     try {
       const response: WishlistI = await GetLoggedUserWishlist()
@@ -32,6 +34,7 @@ export function WishlistPageContent() {
 
   const products = userWishlist?.data ?? []
 
+  // Render wishlist states
   return (
     <div className="space-y-5">
       <WishlistPageHeader itemCount={products.length} />

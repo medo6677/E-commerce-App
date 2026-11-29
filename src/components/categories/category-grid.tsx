@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import type { Category } from "@/types/productCard/category";
 
 export function CategoryGrid({ categories }: { categories: Category[] }) {
+  // Category card grid
   return (
     <section
       aria-label="Product categories"

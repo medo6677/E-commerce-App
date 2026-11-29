@@ -17,6 +17,7 @@ export interface ProductFilters {
   keyword?: string;
 }
 
+// Fetch product collection
 export async function getProducts(
   page = 1,
   limit = 40,

@@ -12,6 +12,7 @@ export function ShippingAddressOptions({
   selectedId,
   onSelect,
 }: ShippingAddressOptionsProps) {
+  // Saved and new address options
   return (
     <div className="space-y-2.5">
       {addresses.length > 0 && (

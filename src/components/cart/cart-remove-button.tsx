@@ -23,6 +23,7 @@ export function CartRemoveButton({
 }) {
   const { handleCartItemsCount } = useContext(CartContext)!;
 
+  // Remove selected cart item
   async function deleteProduct(): Promise<boolean> {
     setIsLoading(true);
     try {

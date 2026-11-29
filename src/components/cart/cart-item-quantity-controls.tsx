@@ -28,6 +28,7 @@ export function CartItemQuantityControls({
 }) {
   const { handleCartItemsCount } = useContext(CartContext)!;
 
+  // Update product quantity
   async function updateQuantity(newQuantity: number) {
     if (newQuantity < 1 || newQuantity > maxQuantity) {
       return;

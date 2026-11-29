@@ -1,6 +1,7 @@
 import { RotateCcw, ShieldCheck, Truck } from "lucide-react";
 
 export function ProductDetailsFeatures() {
+  // Product benefit features
   const features = [
     {
       icon: Truck,

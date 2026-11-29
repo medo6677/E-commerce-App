@@ -18,6 +18,7 @@ export function CartItemsList({
 
 
 
+  // Render cart products
   return (
     <div className="space-y-4">
       {/* Items List */}

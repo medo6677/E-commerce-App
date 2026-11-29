@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { NewsletterBenefits } from "@/components/home/newsletter-benefits";
 
 export function NewsletterSignup() {
+  // Newsletter subscription section
   return (
     <div className="lg:border-e lg:border-emerald-100 lg:pe-8">
       <div className="flex items-center gap-4">

@@ -6,6 +6,7 @@ import { Card } from "@/components/ui/card";
 import type { Brand } from "@/types/productCard/brand";
 
 export function BrandCard({ brand }: { brand: Brand }) {
+  // Brand card layout
   return (
     <Link
       href={`/brands/${brand._id}`}

@@ -27,6 +27,7 @@ interface BrandProductsPageProps {
 export async function generateMetadata({
   params,
 }: BrandProductsPageProps): Promise<Metadata> {
+  // Load brand metadata
   const { id } = await params;
   const brand = await getBrandById(id);
 
@@ -40,6 +41,7 @@ export default async function BrandProductsPage({
   params,
   searchParams,
 }: BrandProductsPageProps) {
+  // Load brand products
   const { id } = await params;
   const { page, limit } = await searchParams;
 

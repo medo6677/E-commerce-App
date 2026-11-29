@@ -10,6 +10,7 @@ const APP_URL =
     ? `https://${process.env.VERCEL_URL}`
     : "http://localhost:3000");
 
+// Create online payment session
 export async function onlinePayment(
   cartId: string,
   formdata: ShippingAddressValues,
@@ -28,6 +29,7 @@ export async function onlinePayment(
   return response.json();
 }
 
+// Create cash-on-delivery order
 export async function cashPayment(
   cartId: string,
   formdata: ShippingAddressValues,
@@ -38,7 +40,7 @@ export async function cashPayment(
   const response = await fetch(`${API_BASE_URL_V2}/orders/${cartId}`, {
     method: "POST",
     headers: { token: token.token, "Content-Type": "application/json" },
-    body: JSON.stringify({ formdata }),
+    body: JSON.stringify({ shippingAddress: formdata }),
   });
   return response.json();
 }

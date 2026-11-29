@@ -19,10 +19,13 @@ interface WishlistItemRowProps {
 }
 
 export function WishlistItemRow({ product, getUserWishList }: WishlistItemRowProps) {
+  // Product action state
   const { handleCartItemsCount } = useContext(CartContext)!;
   const [isAdding, setIsAdding] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
   const { handleWishlisttItemsCount } = useContext(WishlistContext)!
+
+  // Move product into cart
   async function addToCard() {
     setIsAdding(true)
     try {
@@ -43,6 +46,7 @@ export function WishlistItemRow({ product, getUserWishList }: WishlistItemRowPro
     }
   }
 
+  // Remove saved product
   async function deleteProductFromWishlist() {
     setIsDeleting(true)
     try {

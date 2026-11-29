@@ -9,6 +9,7 @@ type ProductCardDetailsProps = {
 };
 
 export function ProductCardDetails({ product }: ProductCardDetailsProps) {
+  // Product card details
   return (
     <CardContent className="flex flex-col px-4 pb-4 pt-1">
       <p className="text-xs text-slate-500">{product.category.name}</p>

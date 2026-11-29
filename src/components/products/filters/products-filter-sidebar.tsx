@@ -26,6 +26,7 @@ export function ProductsFilterSidebar({
   categories,
   brands,
 }: ProductsFilterSidebarProps) {
+  // Filter sidebar state
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();

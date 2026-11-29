@@ -13,6 +13,7 @@ export function SubcategoriesGrid({
   categoryName,
   subcategories,
 }: SubcategoriesGridProps) {
+  // Subcategory navigation grid
   return (
     <section
       aria-label={`Subcategories in ${categoryName}`}

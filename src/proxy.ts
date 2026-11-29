@@ -4,6 +4,7 @@ import type { NextRequest } from "next/server";
 
 const AUTH_ROUTES = ["/login", "/register", "/forget-password"];
 
+// Protect authentication routes
 export async function proxy(request: NextRequest) {
   const isSecure =
     request.nextUrl.protocol === "https:" ||
@@ -18,10 +19,12 @@ export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const isAuthPage = AUTH_ROUTES.includes(pathname);
 
+  // Redirect logged-in users away
   if (token && isAuthPage) {
     return NextResponse.redirect(new URL("/", request.url));
   }
 
+  // Redirect unauthenticated users to login
   if (!token && !isAuthPage) {
     const loginUrl = new URL("/login", request.url);
     loginUrl.searchParams.set("callbackUrl", pathname);

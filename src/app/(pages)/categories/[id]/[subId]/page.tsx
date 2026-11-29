@@ -30,6 +30,7 @@ interface SubcategoryProductsPageProps {
 export async function generateMetadata({
   params,
 }: SubcategoryProductsPageProps): Promise<Metadata> {
+  // Load subcategory metadata
   const { id, subId } = await params;
   const [category, subcategories] = await Promise.all([
     getCategoryById(id),
@@ -49,6 +50,7 @@ export default async function SubcategoryProductsPage({
   params,
   searchParams,
 }: SubcategoryProductsPageProps) {
+  // Load subcategory products
   const { id, subId } = await params;
   const { page, limit } = await searchParams;
 

@@ -11,6 +11,7 @@ export function PaymentMethodSection({
   paymentMethod,
   onPaymentMethodChange,
 }: PaymentMethodSectionProps) {
+  // Available payment methods
   return (
     <section className="overflow-hidden rounded-xl border border-border bg-card shadow-xs">
       <CheckoutSectionHeader

@@ -9,6 +9,7 @@ const benefits = [
 ];
 
 export function LoginShowcase() {
+  // Login page showcase
   return (
     <section className="hidden  lg:flex flex-col justify-center border-b border-slate-100 bg-[#fbfdfb] px-6 py-8 sm:px-10 lg:border-b-0 lg:border-r lg:px-12 lg:py-10">
       <div className="relative mx-auto aspect-[1.2] w-full max-w-md overflow-hidden rounded-2xl bg-[#f1f8ee]">

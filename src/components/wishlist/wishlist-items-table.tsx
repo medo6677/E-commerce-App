@@ -9,6 +9,7 @@ interface WishlistItemsTableProps {
 }
 
 export function WishlistItemsTable({ products, getUserWishList }: WishlistItemsTableProps) {
+  // Render saved product rows
   return (
     <Card className="gap-0 overflow-hidden rounded-xl border-slate-200 bg-white p-0 shadow-none">
       <div className="overflow-x-auto">

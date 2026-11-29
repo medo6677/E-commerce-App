@@ -3,6 +3,7 @@ import { ArrowRight, PackageOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export function EmptyCart() {
+  // Empty cart prompt
   return (
     <section
       aria-labelledby="empty-cart-title"

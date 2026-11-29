@@ -5,7 +5,7 @@ export function AuthFeatures() {
   return (
     <div className="lg:col-span-5 p-8 lg:p-10 bg-muted/15 border-b lg:border-b-0 lg:border-r border-border  flex flex-col justify-between gap-8">
       <div>
-        {/* Header */}
+        {/* Brand introduction */}
         <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
           Welcome to <span className="text-primary">FreshCart</span>
         </h1>

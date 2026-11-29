@@ -21,6 +21,7 @@ export async function generateMetadata({
 }: {
   params: Promise<{ id: string }>;
 }): Promise<Metadata> {
+  // Load category metadata
   const { id } = await params;
   const category = await getCategoryById(id);
 
@@ -35,6 +36,7 @@ export default async function CategorySubcategoriesPage({
 }: {
   params: Promise<{ id: string }>;
 }) {
+  // Load category subcategories
   const { id } = await params;
 
   const [category, subcategories] = await Promise.all([

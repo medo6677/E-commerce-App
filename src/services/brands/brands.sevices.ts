@@ -13,6 +13,7 @@ type BrandResponse = {
 };
 
 export async function getBrands(): Promise<Brand[]> {
+  // Fetch brand collection
   "use cache";
   cacheLife("hours");
 

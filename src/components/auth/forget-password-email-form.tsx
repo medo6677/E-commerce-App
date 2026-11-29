@@ -1,7 +1,7 @@
 "use client";
 
 import { Controller, useForm } from "react-hook-form";
-import { Mail } from "lucide-react";
+import { Loader2, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
@@ -13,7 +13,7 @@ import { sileo } from "sileo";
 
 
 export function ForgetPasswordEmailForm({ setCurrentState, setStep, setUserEmail }: { setCurrentState: (param: number) => void, setStep: (param: number) => void, setUserEmail: (param:ForgotPasswordEmailValues) => void }) {
-  const { handleSubmit, control } = useForm<ForgotPasswordEmailValues>({
+  const { handleSubmit, control, formState: { isSubmitting } } = useForm<ForgotPasswordEmailValues>({
     defaultValues: {
       email: "",
     },
@@ -21,6 +21,7 @@ export function ForgetPasswordEmailForm({ setCurrentState, setStep, setUserEmail
   });
 
   async function onSubmit(value: ForgotPasswordEmailValues) {
+    // Send reset code
     try {
       const response = await forgotPassword(value)
       console.log(response);
@@ -82,9 +83,17 @@ export function ForgetPasswordEmailForm({ setCurrentState, setStep, setUserEmail
 
       <Button
         type="submit"
+        disabled={isSubmitting}
         className="h-11 w-full cursor-pointer rounded-lg bg-[#0AAD0A] text-sm font-semibold text-white shadow-xs hover:bg-[#099409]"
       >
-        Send Reset Code
+        {isSubmitting ? (
+          <>
+            Sending Code
+            <Loader2 className="size-4 animate-spin" />
+          </>
+        ) : (
+          "Send Reset Code"
+        )}
       </Button>
     </form>
   );

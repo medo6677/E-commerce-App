@@ -19,9 +19,11 @@ export function ShippingAddressSection({
   control,
   reset,
 }: ShippingAddressSectionProps) {
+  // Saved address selection state
   const [addresses, setAddresses] = useState<AdressI[]>([]);
   const [selectedId, setSelectedId] = useState<string>("new");
 
+  // Apply selected address
   function handleSelect(address: AdressI | null) {
     if (address) {
       setSelectedId(address._id);
@@ -37,6 +39,7 @@ export function ShippingAddressSection({
   }
 
   useEffect(() => {
+    // Load saved delivery addresses
     async function loadAddresses() {
       const res = (await getLoggedUserAddresses()) as UserAdressI;
       if (res?.data?.length) {

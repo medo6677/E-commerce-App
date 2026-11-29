@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+// Reset email validation
 export const forgotPasswordEmailSchema = z.object({
   email: z
     .string()
@@ -8,6 +9,7 @@ export const forgotPasswordEmailSchema = z.object({
     .toLowerCase()
     .email("Please enter a valid email address"),
 });
+// Reset OTP validation
 export const otpSchema = z.object({
   resetCode: z
     .string()
@@ -17,6 +19,7 @@ export const otpSchema = z.object({
     .regex(/^\d{6}$/, "Verification code must contain numbers only"),
 });
 
+// New password validation
 export const resetPasswordSchema = z
   .object({
     newPassword: z

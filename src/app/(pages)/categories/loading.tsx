@@ -1,6 +1,7 @@
 import { Skeleton } from "@/components/ui/skeleton";
 
 export default function CategoriesLoading() {
+  // Render categories loading state
   return (
     <>
       {/* Page Header Skeleton */}

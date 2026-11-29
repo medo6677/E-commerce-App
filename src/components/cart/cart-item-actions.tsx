@@ -16,6 +16,7 @@ export function CartItemActions({
   setUserCart: React.Dispatch<React.SetStateAction<CartTypeI | null>>;
   setIsLoading: React.Dispatch<React.SetStateAction<boolean>>;
 }) {
+  // Item removal and total
   return (
     <div className="flex sm:flex-col items-center sm:items-end justify-between w-full sm:w-auto self-end sm:self-stretch pt-2 sm:pt-0 border-t sm:border-t-0 border-border/60">
       <CartRemoveButton

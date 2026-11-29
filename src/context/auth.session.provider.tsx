@@ -7,5 +7,6 @@ export default function AuthSessionProvider({
 }: {
   children: React.ReactNode;
 }) {
+  // Share authentication session
   return <SessionProvider>{children}</SessionProvider>;
 }

@@ -9,21 +9,28 @@ import { getProducts } from "@/services/products/products.services";
 import { ProductCardResponseI } from "@/types/productCard/response";
 
 export default async function Home() {
+  // Fetch featured products
   const products: ProductCardResponseI = await getProducts();
+
 
   return (
     <>
+      {/* Hero carousel */}
       <HeroSlider />
+      {/* Shopping benefits */}
       <ScrollReveal>
         <BenefitsStrip />
       </ScrollReveal>
+      {/* Category section */}
       <ScrollReveal>
         <ShopByCategory />
       </ScrollReveal>
+      {/* Promotional deals */}
       <ScrollReveal>
         <DealBanners />
       </ScrollReveal>
 
+      {/* Featured products grid */}
       <section
         aria-labelledby="featured-products-title "
         className="w-full   mx-auto max-w-[1568px] px-4 py-10 sm:px-6 lg:px-8"
@@ -36,6 +43,7 @@ export default async function Home() {
         </h1>
         <ProductGrid products={products.data} />
       </section>
+      {/* Newsletter and app promotion */}
       <ScrollReveal>
         <NewsletterAppPromo />
       </ScrollReveal>

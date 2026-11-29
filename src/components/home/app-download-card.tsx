@@ -19,6 +19,7 @@ const appStores = [
 ];
 
 export function AppDownloadCard() {
+  // Mobile app download card
   return (
     <Card className="relative overflow-hidden gap-0 rounded-3xl border-0 bg-slate-900 p-6 text-white shadow-none sm:p-8">
       <div

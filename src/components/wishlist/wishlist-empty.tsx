@@ -4,6 +4,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 
 export function WishlistEmpty() {
+  // Empty wishlist prompt
   return (
     <Card className="flex flex-col items-center justify-center rounded-xl border-slate-200 bg-white px-6 py-14 text-center shadow-none sm:py-16">
       <div className="flex size-16 items-center justify-center rounded-full bg-rose-50 text-rose-500">
