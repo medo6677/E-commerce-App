@@ -12,10 +12,12 @@ import { StorePageHeader } from "./cart-header";
 import { ShoppingCart } from "lucide-react";
 
 export function CartPageContent() {
+  // Cart data and loading state
   const [userCart, setUserCart] = useState<CartTypeI | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const { numOfCartItems } = useContext(CartContext)!;
 
+  // Refresh current cart
   async function getCart() {
     try {
       const response = await getLoggedUserCart();
@@ -34,6 +36,7 @@ export function CartPageContent() {
 
   const products = userCart?.data?.products ?? [];
 
+  // Render cart content states
   return (
     <>
       <StorePageHeader

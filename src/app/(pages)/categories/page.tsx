@@ -12,6 +12,7 @@ export const metadata: Metadata = {
 };
 
 export default async function page() {
+  // Fetch category collection
   const categories = await getCategories();
   return (
     <>

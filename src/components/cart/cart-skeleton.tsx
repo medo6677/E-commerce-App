@@ -2,6 +2,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Separator } from "@/components/ui/separator";
 
 export function CartSkeleton() {
+  // Cart loading placeholder
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start mt-6">
       {/* Left Column: Cart Items Skeleton */}

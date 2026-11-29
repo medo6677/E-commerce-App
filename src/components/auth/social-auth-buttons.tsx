@@ -6,6 +6,7 @@ export function SocialAuthButtons({
 }: {
   actionLabels?: boolean;
 }) {
+  // Social authentication options
   return (
     <div
       className={`grid ${actionLabels ? "grid-cols-1" : "grid-cols-2"} gap-3`}

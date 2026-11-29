@@ -32,6 +32,7 @@ interface ProductsPageProps {
 export default async function ProductsPage({
   searchParams,
 }: ProductsPageProps) {
+  // Read product filters
   const {
     page,
     limit,
@@ -43,6 +44,7 @@ export default async function ProductsPage({
     keyword,
   } = await searchParams;
 
+  // Normalize filter parameters
   const currentPage = Number(page) || 1;
   const currentLimit = Number(limit) || 40;
   const categoriesFilter = Array.isArray(category)
@@ -52,6 +54,7 @@ export default async function ProductsPage({
       : undefined;
 
   const [response, categories, brands] = await Promise.all([
+    // Fetch filtered products
     getFilteredProducts({
       page: currentPage,
       limit: currentLimit,

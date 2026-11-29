@@ -2,6 +2,7 @@ import { AppDownloadCard } from "@/components/home/app-download-card";
 import { NewsletterSignup } from "@/components/home/newsletter-signup";
 
 export function NewsletterAppPromo() {
+  // Newsletter and app section
   return (
     <section
       aria-label="Newsletter and mobile app"

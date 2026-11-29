@@ -21,14 +21,6 @@ import { registerUser } from "@/services/auth/auth.services";
 import { sileo } from "sileo";
 import { useRouter } from "next/navigation";
 
-// export interface RegisterFormValues {
-//   name: string;
-//   email: string;
-//   password: string;
-//   confirmPassword: string;
-//   phoneNumber: string;
-//   terms: boolean;
-// }
 
 export function RegisterForm() {
   const [showPassword, setShowPassword] = useState(false);
@@ -53,6 +45,7 @@ export function RegisterForm() {
 
   const password = watch("password") || "";
 
+  // Submit registration details
   async function submitForm(data: SignUpSchemaType) {
     try {
       const response = await registerUser(data);

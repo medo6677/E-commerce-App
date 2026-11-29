@@ -11,6 +11,7 @@ export const metadata: Metadata = {
 };
 
 export default async function BrandsPage() {
+  // Fetch brand collection
   const topBrands = await getBrands();
 
   return (

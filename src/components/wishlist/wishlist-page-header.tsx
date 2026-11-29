@@ -14,6 +14,7 @@ interface WishlistPageHeaderProps {
 }
 
 export function WishlistPageHeader({ itemCount }: WishlistPageHeaderProps) {
+  // Wishlist title and item count
   return (
     <header className="space-y-3 pb-2">
       <Breadcrumb>

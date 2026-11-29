@@ -34,6 +34,7 @@ export function LoginForm() {
   });
   const password = watch("password") || "";
 
+  // Submit login credentials
   async function submitLoginData(data: LoginSchemaType) {
 
 

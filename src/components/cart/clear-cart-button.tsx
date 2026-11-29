@@ -18,6 +18,8 @@ export function ClearCartButton({
 }) {
   const [isLoading, setIsLoading] = useState(false);
   const { handleCartItemsCount } = useContext(CartContext)!;
+
+  // Clear all cart items
   async function handleClearCart(): Promise<boolean> {
     setIsLoading(true);
 

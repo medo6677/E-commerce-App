@@ -14,6 +14,7 @@ export function ProductCard({
   isAddedToWishlist?: boolean;
   isAdedToCart?: boolean;
 }) {
+  // Product card layout
   return (
     <Card className="group relative h-[394px] gap-0 overflow-hidden rounded-lg border-slate-200 bg-white py-0 shadow-none transition-all duration-200 hover:-translate-y-1 hover:shadow-md">
       <ProductCardImage

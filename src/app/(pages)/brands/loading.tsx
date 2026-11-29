@@ -1,6 +1,7 @@
 import { Skeleton } from "@/components/ui/skeleton";
 
 export default function BrandsLoading() {
+  // Render brands loading state
   return (
     <main>
       {/* Page Header Skeleton */}

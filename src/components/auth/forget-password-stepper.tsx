@@ -13,6 +13,7 @@ const steps = [
 export function ForgetPasswordStepper({
   currentStep = 1,
 }: ForgetPasswordStepperProps) {
+  // Reset progress indicator
   return (
     <div
       className="mx-auto mb-6 flex w-full max-w-[240px] items-center justify-between"

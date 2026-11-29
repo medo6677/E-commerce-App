@@ -1,4 +1,5 @@
 export function ProductDetailsSpecs({ description }: { description: string }) {
+  // Parse product specifications
   const specs = description.split("\n").map((item) => {
     const [label, value] = item.split("\t");
     return { label, value };

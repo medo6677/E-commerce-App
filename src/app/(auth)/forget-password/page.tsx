@@ -10,15 +10,18 @@ import { useState } from "react";
 import { ForgotPasswordEmailValues } from "@/lib/schemas/forgetPassword";
 
 export default function ForgetPasswordPage() {
+  // Reset flow state
   const [currentState, setCurrentState] = useState<number>(1)
+  // Reset flow step
   const [step, setStep] = useState<number>(1)
+  // User reset email
   const [userEmail, setUserEmail] = useState<ForgotPasswordEmailValues | null>(null)
   return (
     <div className="my-6 grid w-full max-w-6xl overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm lg:grid-cols-2">
-      {/* Left Column: Reset Password Showcase */}
+      {/* Password reset showcase */}
       <ForgetPasswordShowcase />
 
-      {/* Right Column: Email Reset Form */}
+      {/* Password reset form */}
       <section className="flex items-center justify-center px-6 py-10 sm:px-10 lg:px-12">
         <div className="w-full max-w-sm">
           {/* Header */}

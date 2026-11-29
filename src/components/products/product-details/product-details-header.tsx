@@ -1,6 +1,7 @@
 import { Star } from "lucide-react";
 
 export function ProductDetailsHeader({ productCat, productBrand, productTitle, rating, reviews }: { productCat: string, productBrand: string, productTitle: string, rating: number, reviews: number }) {
+  // Product identity header
   return (
     <div className="space-y-3">
       {/* Category & Brand Badges */}

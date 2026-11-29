@@ -1,7 +1,7 @@
 "use client";
 
 import { Controller, useForm } from "react-hook-form";
-import { ShieldCheck, RotateCcw } from "lucide-react";
+import { Loader2, ShieldCheck, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Field,
@@ -30,7 +30,7 @@ export function ForgetPasswordOtpForm({
   setCurrentState,
   setStep,
 }: ForgetPasswordOtpFormProps) {
-  const { handleSubmit, control } = useForm<OtpFormValues>({
+  const { handleSubmit, control, formState: { isSubmitting } } = useForm<OtpFormValues>({
     defaultValues: {
       resetCode: "",
     },
@@ -40,10 +40,8 @@ export function ForgetPasswordOtpForm({
   });
 
   async function onSubmit(data: OtpFormValues) {
-
+    // Verify reset code
     console.log("OTP submitted:", data);
-
-
     try {
       const response = await verifyResetCode(data)
       console.log(response);
@@ -138,15 +136,26 @@ export function ForgetPasswordOtpForm({
 
       <Button
         type="submit"
+        disabled={isSubmitting}
         className="h-11 w-full cursor-pointer rounded-lg bg-[#0AAD0A] text-sm font-semibold text-white shadow-xs hover:bg-[#099409]"
       >
-        <ShieldCheck className="size-4" />
-        Verify Code
+        {isSubmitting ? (
+          <>
+            Verifying Code
+            <Loader2 className="size-4 animate-spin" />
+          </>
+        ) : (
+          <>
+            <ShieldCheck className="size-4" />
+            Verify Code
+          </>
+        )}
       </Button>
 
       <div className="flex items-center justify-between text-xs">
         <button
           type="button"
+          disabled={isSubmitting}
           onClick={() => {
             setCurrentState(1);
             setStep(1);
@@ -158,6 +167,7 @@ export function ForgetPasswordOtpForm({
 
         <button
           type="button"
+          disabled={isSubmitting}
           className="inline-flex cursor-pointer items-center gap-1 font-medium text-[#0AAD0A] hover:underline"
         >
           <RotateCcw className="size-3" />

@@ -24,6 +24,7 @@ interface ProductDetailsActionsProps {
 export function ProductDetailsActions({
   productId,
 }: ProductDetailsActionsProps) {
+  // Wishlist and cart state
   const [isWishlistLoading, setIsWishlistLoading] = useState(false);
   const [isCartLoading, setIsCartLoading] = useState(false);
   const [isCopied, setIsCopied] = useState(false);

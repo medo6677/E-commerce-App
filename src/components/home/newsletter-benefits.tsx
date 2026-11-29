@@ -7,6 +7,7 @@ const benefits = [
 ];
 
 export function NewsletterBenefits() {
+  // Newsletter benefit items
   return (
     <ul className="mt-5 flex flex-wrap gap-2.5">
       {benefits.map(({ label, icon: Icon }) => (

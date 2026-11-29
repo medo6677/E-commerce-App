@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
-import { Eye, EyeOff, LockKeyhole } from "lucide-react";
+import { Eye, EyeOff, Loader2, LockKeyhole } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
@@ -28,7 +28,7 @@ export function ForgetPasswordResetForm({
   const [showNewPassword, setShowNewPassword] = useState(false);
   const [showRePassword, setShowRePassword] = useState(false);
   const router = useRouter()
-  const { handleSubmit, control } = useForm<ResetPasswordFormValues>({
+  const { handleSubmit, control, formState: { isSubmitting } } = useForm<ResetPasswordFormValues>({
     defaultValues: {
       newPassword: "",
       rePassword: ""
@@ -38,6 +38,7 @@ export function ForgetPasswordResetForm({
   });
 
   async function onSubmit(data: ResetPasswordFormValues) {
+    // Submit new password
     if (userEmail?.email) {
       const payload = {
         email: userEmail.email
@@ -162,9 +163,17 @@ export function ForgetPasswordResetForm({
 
       <Button
         type="submit"
+        disabled={isSubmitting}
         className="h-11 w-full cursor-pointer rounded-lg bg-[#0AAD0A] text-sm font-semibold text-white shadow-xs hover:bg-[#099409]"
       >
-        Reset Password
+        {isSubmitting ? (
+          <>
+            Resetting Password
+            <Loader2 className="size-4 animate-spin" />
+          </>
+        ) : (
+          "Reset Password"
+        )}
       </Button>
     </form>
   );

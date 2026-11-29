@@ -10,7 +10,9 @@ export const metadata: Metadata = {
 export default function LoginPage() {
   return (
     <div className="my-6 grid w-full max-w-6xl overflow-hidden rounded-2xl  bg-white  lg:grid-cols-2">
+      {/* Login showcase */}
       <LoginShowcase />
+      {/* Login form */}
       <section className="flex items-center justify-center px-6 py-10 sm:px-10 lg:px-12">
         <div className="w-full max-w-sm">
           <div className="mb-7 text-center">

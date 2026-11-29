@@ -25,6 +25,7 @@ const SORT_OPTIONS = [
 ];
 
 export function ProductsToolbar({ totalResults }: ProductsToolbarProps) {
+  // Product search and sorting
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();

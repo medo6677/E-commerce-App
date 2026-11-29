@@ -2,6 +2,7 @@ import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export function WishlistSkeleton() {
+  // Wishlist loading placeholder
   return (
     <Card className="gap-0 overflow-hidden rounded-xl border-slate-200 bg-white p-0 shadow-none">
       <div className="overflow-x-auto">

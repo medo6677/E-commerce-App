@@ -16,6 +16,7 @@ export function ProductDetails({
   isAddedToWishlist?: boolean;
   isAddedToCart?: boolean;
 }) {
+  // Product details layout
   return (
     <div className="flex flex-col gap-6 rounded-2xl bg-white p-6">
       <ProductDetailsHeader

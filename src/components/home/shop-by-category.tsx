@@ -6,6 +6,7 @@ import { Card } from "@/components/ui/card";
 import { getCategories } from "@/services/home/categories.services";
 
 export async function ShopByCategory() {
+  // Load category collection
   const categories = await getCategories();
 
   return (

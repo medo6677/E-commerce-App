@@ -16,6 +16,7 @@ interface RelatedProductsCarouselProps {
 export function RelatedProductsCarousel({
   products,
 }: RelatedProductsCarouselProps) {
+  // Related products carousel state
   const swiperRef = useRef<SwiperType | null>(null);
 
   if (!products || products.length === 0) {

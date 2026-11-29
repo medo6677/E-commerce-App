@@ -5,6 +5,7 @@ import { API_BASE_URL } from "@/lib/api";
 
 const WISHLIST_URL = `${API_BASE_URL}/wishlist`;
 
+// Save product to wishlist
 export async function addProductToWishlist(productId: string) {
   const token = await getUserToken();
   if (!token?.token) return { status: "fail", message: "Please login first" };
@@ -17,6 +18,7 @@ export async function addProductToWishlist(productId: string) {
   return response.json();
 }
 
+// Remove product from wishlist
 export async function removeProductFromWishlist(productId: string) {
   const token = await getUserToken();
   if (!token?.token) return { status: "fail", message: "Please login first" };
@@ -28,6 +30,7 @@ export async function removeProductFromWishlist(productId: string) {
   return response.json();
 }
 
+// Fetch logged-in wishlist
 export async function GetLoggedUserWishlist() {
   const token = await getUserToken();
   if (!token?.token) return { status: "fail", message: "Please login first" };

@@ -18,6 +18,7 @@ type SubcategoriesResponse = {
 };
 
 export async function getCategories(): Promise<Category[]> {
+  // Fetch category collection
   "use cache";
   cacheLife("hours");
 

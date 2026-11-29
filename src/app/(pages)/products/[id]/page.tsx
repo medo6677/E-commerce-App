@@ -18,6 +18,7 @@ export async function generateMetadata({
 }: {
   params: Promise<{ id: string }>;
 }): Promise<Metadata> {
+  // Load product metadata
   const { id } = await params;
   const product = await getProductById(id);
 
@@ -34,9 +35,11 @@ export default async function ProductDetailsPage({
 }: {
   params: Promise<{ id: string }>;
 }) {
+  // Load selected product
   const { id } = await params;
   const data = await getProductById(id);
 
+  // Fetch related products
   const relatedResponse = data?.category?._id
     ? await getProducts(1, 11, data.category._id)
     : null;
@@ -47,6 +50,7 @@ export default async function ProductDetailsPage({
 
   return (
     <div className="mx-auto max-w-[1440px] px-4 sm:px-6 my-6">
+      {/* Product breadcrumbs */}
       <div className="bredCrumb">
         <Breadcrumb>
           <BreadcrumbList>

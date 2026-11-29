@@ -34,6 +34,7 @@ const benefits = [
 ];
 
 export function BenefitsStrip() {
+  // Shopping benefits
   return (
     <section
       aria-label="Shopping benefits"

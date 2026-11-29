@@ -11,6 +11,7 @@ export function ProductGrid({
   products,
   className = "grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-4 xl:grid-cols-5 w-full",
 }: ProductGridProps) {
+  // Empty product state
   if (!products || products.length === 0) {
     return (
       <div className="flex items-center justify-center py-10">
@@ -18,6 +19,7 @@ export function ProductGrid({
       </div>
     );
   }
+  // Render product cards
   return (
     <div className={className}>
       {products.map((product) => (

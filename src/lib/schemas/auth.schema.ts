@@ -1,5 +1,5 @@
 import { z } from "zod";
-//   schema for signup form
+// Registration validation schema
 export const SignUpSchema = z
   .object({
     name: z.string().min(3, "Name must be at least 3 characters long"),
@@ -25,9 +25,9 @@ export const SignUpSchema = z
     path: ["rePassword"],
   });
 
-//   schema type for signup form
+// Registration form type
 export type SignUpSchemaType = z.infer<typeof SignUpSchema>;
-// schema for login form
+// Login validation schema
 export const LoginSchema = z.object({
   email: z
     .string()
@@ -36,5 +36,5 @@ export const LoginSchema = z.object({
 
   password: z.string().min(6, "Password must be at least 6 characters long"),
 });
-// schema type for login form
+// Login form type
 export type LoginSchemaType = z.infer<typeof LoginSchema>;

@@ -32,6 +32,7 @@ const deals = [
 ];
 
 export function DealBanners() {
+  // Promotional deal cards
   return (
     <section
       aria-label="Special offers"

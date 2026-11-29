@@ -16,6 +16,7 @@ export interface ShippingAddressFieldsProps {
 export function ShippingAddressFields({
   control,
 }: ShippingAddressFieldsProps) {
+  // Validate new delivery details
   return (
     <>
       <div className="flex items-start gap-3 rounded-lg bg-sky-50 px-3.5 py-3 text-sky-700">

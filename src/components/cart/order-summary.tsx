@@ -35,6 +35,7 @@ export function OrderSummary({
   userCart,
   isSubmitting = false,
 }: OrderSummaryProps) {
+  // Order totals and promo state
   const [promoOpen, setPromoOpen] = useState(false);
   const [promoCode, setPromoCode] = useState("");
 

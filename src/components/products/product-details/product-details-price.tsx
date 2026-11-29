@@ -1,4 +1,5 @@
 export function ProductDetailsPrice({ price, quantity }: { price: number, quantity: number }) {
+  // Product price and stock
   return (
     <div className="space-y-2">
       <div className="flex items-center gap-3">

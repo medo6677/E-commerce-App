@@ -22,6 +22,7 @@ export function PaymentOption({
   onSelect,
   children,
 }: PaymentOptionProps) {
+  // Selectable payment method
   return (
     <label className="group flex cursor-pointer items-center gap-3 rounded-lg border border-border p-3.5 transition-colors has-[:checked]:border-primary has-[:checked]:bg-emerald-50/60 sm:p-4">
       <input

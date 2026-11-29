@@ -10,6 +10,7 @@ const APP_URL =
     ? `https://${process.env.VERCEL_URL}`
     : "http://localhost:3000");
 
+// Create online payment session
 export async function onlinePayment(
   cartId: string,
   formdata: ShippingAddressValues,
@@ -28,6 +29,7 @@ export async function onlinePayment(
   return response.json();
 }
 
+// Create cash-on-delivery order
 export async function cashPayment(
   cartId: string,
   formdata: ShippingAddressValues,
